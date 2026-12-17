@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="V-LAB 360 – Virtual Engineering Laboratory. Learn. Experiment. Simulate. Innovate. Free-first, browser-based engineering labs: programming, DBMS, networks, digital electronics, AI/ML and operating systems."/>
+  <meta name="theme-color" content="#070d20"/>
+  <title>V-LAB 360 – Virtual Engineering Laboratory</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2 3 7v10l9 5 9-5V7l-9-5z' opacity='.9'/%3E%3Cpath d='M12 22V12' opacity='.6'/%3E%3Cpath d='m3 7 9 5 9-5' opacity='.6'/%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="app/css/styles.css?v=9"/>
+</head>
+<body>
+  <div class="vlab-bg" aria-hidden="true"></div>
+  <div id="navbar"></div>
+  <main id="app" role="main">
+    <div class="loading-screen"><div class="spinner"></div><p class="muted small">Starting V-LAB 360…</p></div>
+  </main>
+  <div id="footer"></div>
+  <button class="btn btn-fab" onclick="navigate('/assistant')" title="AI Lab Assistant" aria-label="AI Lab Assistant">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg>
+  </button>
+  <noscript><div style="padding:40px;text-align:center;color:#e8eefc;font-family:sans-serif">V-LAB 360 requires JavaScript. Please enable it to use the virtual laboratories.</div></noscript>
+
+  <!-- Core (order matters) -->
+  <script src="app/js/icons.js?v=9"></script>
+  <script src="app/js/data.js?v=9"></script>
+  <script src="app/js/core.js?v=9"></script>
+  <script src="app/js/router.js?v=9"></script>
+  <!-- Views -->
+  <script src="app/js/views/home.js?v=9"></script>
+  <script src="app/js/views/labs.js?v=9"></script>
+  <script src="app/js/views/dashboards.js?v=9"></script>
+  <script src="app/js/views/assistant.js?v=9"></script>
+  <!-- Simulators -->
+  <script src="app/js/simulators/code.js?v=9"></script>
+  <script src="app/js/simulators/sql.js?v=9"></script>
+  <script src="app/js/simulators/network.js?v=9"></script>
+  <script src="app/js/simulators/logic.js?v=9"></script>
+  <script src="app/js/simulators/ml.js?v=9"></script>
+  <script src="app/js/simulators/os.js?v=9"></script>
+  <!-- Boot -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderFooter();
+        renderRoute();
+        console.log('%cV-LAB 360', 'color:#8b5cf6;font-weight:bold;font-size:16px', 'Virtual Engineering Laboratory — demo build. All user data is local to your browser.');
+      } catch (err) {
+        document.getElementById('app').innerHTML = '<div style="padding:40px;text-align:center;color:#f87171">Failed to start: ' + err.message + '</div>';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
